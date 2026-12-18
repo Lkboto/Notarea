@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.room)
 }
 
 // Versión: X.Y.Z  ->  versionCode = X*10000 + Y*100 + Z (siempre creciente).
@@ -51,6 +53,15 @@ android {
         // Solo español: quita las traducciones que traen las librerías (APK más pequeño).
         localeFilters += listOf("es")
     }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true // Robolectric necesita los recursos
+    }
+}
+
+room {
+    // El esquema exportado se sube al repositorio: sirve para comprobar migraciones.
+    schemaDirectory("$projectDir/schemas")
 }
 
 dependencies {
@@ -58,7 +69,14 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
 }

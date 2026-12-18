@@ -3,6 +3,29 @@
     <string name="app_name">Notarea</string>
     <string name="pestana_tareas">Tareas</string>
     <string name="pestana_notas">Notas</string>
-    <string name="tareas_vacio">No hay tareas</string>
     <string name="notas_vacio">No hay notas</string>
+
+    <!-- Comunes -->
+    <string name="guardar">Guardar</string>
+    <string name="borrar">Borrar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="aceptar">Aceptar</string>
+    <string name="quitar">Quitar</string>
+    <string name="deshacer">Deshacer</string>
+
+    <!-- Tareas: lista -->
+    <string name="tareas_vacio">No hay tareas</string>
+    <string name="tareas_vacio_ayuda">Pulsa + para crear una</string>
+    <string name="tareas_completadas">Completadas (%1$d)</string>
+    <string name="tarea_nueva">Nueva tarea</string>
+    <string name="tarea_borrada">Tarea borrada</string>
+    <string name="fecha_con_hora">%1$s · %2$s</string>
+
+    <!-- Tareas: hoja de crear/editar -->
+    <string name="tarea_editar">Editar tarea</string>
+    <string name="tarea_titulo">Título</string>
+    <string name="tarea_anadir_fecha">Añadir fecha</string>
+    <string name="tarea_anadir_hora">Añadir hora</string>
+    <string name="tarea_recordatorio">Recordatorio</string>
+    <string name="tarea_recordatorio_ayuda">Aviso a la hora de la tarea</string>
 </resources>
