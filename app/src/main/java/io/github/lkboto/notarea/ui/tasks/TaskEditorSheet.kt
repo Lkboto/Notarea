@@ -60,8 +60,8 @@ class AccionesEditor(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TaskEditorSheet(editor: EditorTarea, acciones: AccionesEditor) {
-    // Hoja siempre abierta del todo (sin estado «a medias»).
-    val estadoHoja = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.PartiallyExpanded))
+    // Hoja siempre abierta del todo: solo se permiten «oculta» y «expandida» (nada «a medias»).
+    val estadoHoja = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))
     var pidiendoFecha by rememberSaveable { mutableStateOf(false) }
     var pidiendoHora by rememberSaveable { mutableStateOf(false) }
     // El texto se guarda aquí (estado de Compose) para que el cursor no salte al escribir.
