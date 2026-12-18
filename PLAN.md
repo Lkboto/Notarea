@@ -8,11 +8,16 @@ Marcas: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · `[!]` bloqueado.
 
 ## ⚠️ A medias
 
-Fase 3 en curso en la rama `fase-3-tareas`.
+**F3.13 · Prueba y medición en el Moto g14 (a medias, 18-12-2026 13:01).**
+- Hecho: todo el código de la fase 3 con commit (último c65a5f8); `./gradlew test assembleRelease` en verde, 20 tests, sin avisos. APK release 1 557 834 bytes. Instalada en el móvil; primer arranque tras instalar: 1266 ms (sin compilar aún por el sistema, no vale como medida final).
+- Se paró porque el usuario estaba usando el móvil (otra app en primer plano): NO tocar el móvil por adb sin que él lo deje libre.
+- Puede que un toque (`input tap 2180 910`) y el texto «Comprar pan» por adb llegaran a otra app (com.niikiisapp): avisado al usuario.
+- `svc power stayon` ya restaurado a `false`.
+- Siguiente: cuando el usuario deje el móvil libre y desbloqueado → `adb shell svc power stayon usb`, abrir Notarea, probar crear/editar/completar/borrar+deshacer con capturas, medir arranque (5 veces) y PSS, anotar en docs/rendimiento.md, `stayon false`, commit y push.
 
 ## Dónde estamos (18-12-2026)
 
-**Fase 2 cerrada** (PR #1 fusionado). **Fase 3 (tareas) en curso**, empezada el 18-12-2026 a petición del usuario.
+**Fase 2 cerrada** (PR #1 fusionado). **Fase 3 (tareas)**: código hecho; falta la prueba en el móvil y medir (F3.13).
 
 ---
 
@@ -47,18 +52,18 @@ Fase 3 en curso en la rama `fase-3-tareas`.
 ## Fase 3 · Tareas (rama `fase-3-tareas`, sale de `main` tras F2.08)
 
 - [x] **F3.01** `git switch main && git pull && git switch -c fase-3-tareas` — 18-12-2026
-- [ ] **F3.02** `domain/`: modelo `Task`, interfaces `Clock` e `IdGenerator` (Kotlin puro, sin Android)
-- [ ] **F3.03** `data/local/`: `TaskEntity`, `TaskDao`, `NotareaDatabase` (Room, `exportSchema` a `app/schemas/`), conversión entidad ↔ modelo. Comprobar que coincide con `docs/esquema.sql`
-- [ ] **F3.04** `AppContainer` (inyección manual) creado en `Application`
-- [ ] **F3.05** `TaskRepository`: crear, editar, completar/descompletar (`completed_at`), borrar lógico (`deleted_at`) y deshacer; todo cambio actualiza `updated_at`
-- [ ] **F3.06** Purga al abrir la app: borrar de verdad las filas con `deleted_at` de hace más de 30 días
-- [ ] **F3.07** `TasksViewModel` con estado de la lista (pendientes arriba por fecha, sin fecha al final; completadas abajo, tachadas)
-- [ ] **F3.08** Pantalla de lista: casilla para completar, borrar deslizando o con botón, Snackbar «Deshacer»
-- [ ] **F3.09** Hoja inferior de crear/editar: título, fecha y hora opcionales (selectores Material 3); el interruptor de recordatorio se deja **sin función** hasta la fase 5
-- [ ] **F3.10** Textos en `res/values/strings.xml`
-- [ ] **F3.11** Tests: `TaskRepository` (Robolectric + Room) y `TasksViewModel` (coroutines-test, reloj e IDs falsos)
-- [ ] **F3.12** `./gradlew test assembleRelease` en verde y sin avisos
-- [ ] **F3.13** Instalar en el Moto g14 y medir → `docs/rendimiento.md`. Si el arranque pasa de 1000 ms, **preguntar** antes de añadir `profileinstaller`
+- [x] **F3.02** `domain/`: modelo `Task`, interfaces `Clock` e `IdGenerator` (Kotlin puro, sin Android) — 18-12-2026, 1d30a23
+- [x] **F3.03** `data/local/`: `TaskEntity`, `TaskDao`, `NotareaDatabase` (Room, `exportSchema` a `app/schemas/`), conversión entidad ↔ modelo. Comprobar que coincide con `docs/esquema.sql` — 18-12-2026, 1d30a23
+- [x] **F3.04** `AppContainer` (inyección manual) creado en `Application` — 18-12-2026, 1d30a23
+- [x] **F3.05** `TaskRepository`: crear, editar, completar/descompletar (`completed_at`), borrar lógico (`deleted_at`) y deshacer; todo cambio actualiza `updated_at` — 18-12-2026, 1d30a23
+- [x] **F3.06** Purga al abrir la app: borrar de verdad las filas con `deleted_at` de hace más de 30 días — 18-12-2026, e45b1d9
+- [x] **F3.07** `TasksViewModel` con estado de la lista (pendientes arriba por fecha, sin fecha al final; completadas abajo, tachadas) — 18-12-2026, e45b1d9
+- [x] **F3.08** Pantalla de lista: casilla para completar, borrar deslizando o con botón, Snackbar «Deshacer» — 18-12-2026, c65a5f8
+- [x] **F3.09** Hoja inferior de crear/editar: título, fecha y hora opcionales (selectores Material 3); el interruptor de recordatorio se deja **sin función** hasta la fase 5 — 18-12-2026, c65a5f8
+- [x] **F3.10** Textos en `res/values/strings.xml` — 18-12-2026, c65a5f8
+- [x] **F3.11** Tests: `TaskRepository` (Robolectric + Room) y `TasksViewModel` (coroutines-test, reloj e IDs falsos) — 18-12-2026, e45b1d9
+- [x] **F3.12** `./gradlew test assembleRelease` en verde y sin avisos — 18-12-2026
+- [~] **F3.13** Instalar en el Moto g14 y medir → `docs/rendimiento.md`. Si el arranque pasa de 1000 ms, **preguntar** antes de añadir `profileinstaller`
 - [ ] **F3.14** Subir la rama y pedir al usuario que abra y fusione el PR · Usuario
 - [ ] **F3.15** Visto bueno de la fase 3 · Usuario
 
@@ -121,6 +126,11 @@ Fase 3 en curso en la rama `fase-3-tareas`.
 - Sin navigation-compose, material-icons-extended, WorkManager, DataStore ni librerías de fechas o UUID.
 - `compileSdk` 37.2 (lo exige Compose), `targetSdk` 37, minSdk 26. Solo recursos en español.
 - Sin AppCompat. Firma provisional con la clave debug hasta la fase 6.
+- Tests de ViewModel: Main = UnconfinedTestDispatcher y Room = StandardTestDispatcher con el mismo planificador (Room no admite Unconfined) — 18-12-2026.
+- Room 2.8 ya incluye Flow y suspend: no hace falta `room-ktx` — 18-12-2026.
+- Robolectric simula la API 34 (`app/src/test/resources/robolectric.properties`), la del Moto g14 — 18-12-2026.
+- Material 3 1.5: `rememberBottomSheetState(Hidden, …)` y `ListItem(onClick) { título }` en vez de las APIs obsoletas — 18-12-2026.
+- Iconos de la interfaz como vectores propios en `res/drawable` (Material 3 ya no trae iconos y `material-icons` pesa mucho) — 18-12-2026.
 - No copiar código de github.com/Lkboto/Taskee.
 
 ## Pendiente de decidir
