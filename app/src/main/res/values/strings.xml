@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Notarea</string>
+    <string name="pestana_tareas">Tareas</string>
+    <string name="pestana_notas">Notas</string>
+    <string name="tareas_vacio">No hay tareas</string>
+    <string name="notas_vacio">No hay notas</string>
+</resources>
