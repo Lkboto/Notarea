@@ -3,6 +3,9 @@
 App Android ligera de tareas y notas. Kotlin + Jetpack Compose + Room, minSdk 26.
 applicationId `io.github.lkboto.notarea`. Licencia GPL-3.0.
 
+**Fases y pasos: `PLAN.md`.** Léelo al empezar (primero «⚠️ A medias»), márcalo al avanzar
+y actualízalo con cada decisión.
+
 ## Prioridades (por orden)
 1. Rápida y ligera (poca RAM y almacenamiento; solo crecen las notas).
 2. Muy sencilla de usar.
