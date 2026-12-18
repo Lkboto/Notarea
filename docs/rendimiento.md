@@ -25,3 +25,4 @@ Solo cifras medidas de verdad. «Pendiente» = aún no medido.
 
 | Fase | Fecha | APK | PSS | Arranque en frío | Notas |
 |---|---|---|---|---|---|
+| 2 (base) | 2026-12-18 | 840 520 bytes (0,84 MB) | 28 987 KB (28,3 MB) | 302 ms (mediana de 5: 292, 297, 302, 348, 415) | Moto g14, Android 14. Solo pantalla con pestañas. Firma provisional con clave debug. |
