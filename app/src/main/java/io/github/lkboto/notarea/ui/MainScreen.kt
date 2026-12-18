@@ -36,15 +36,19 @@ fun MainScreen() {
                 selectedTabIndex = pestana,
                 modifier = Modifier.statusBarsPadding(),
             ) {
+                // La pestaña no elegida va en gris para que se distinga de la elegida.
+                val gris = MaterialTheme.colorScheme.onSurfaceVariant
                 Tab(
                     selected = pestana == PESTANA_TAREAS,
                     onClick = { pestana = PESTANA_TAREAS },
                     text = { Text(stringResource(R.string.pestana_tareas)) },
+                    unselectedContentColor = gris,
                 )
                 Tab(
                     selected = pestana == PESTANA_NOTAS,
                     onClick = { pestana = PESTANA_NOTAS },
                     text = { Text(stringResource(R.string.pestana_notas)) },
+                    unselectedContentColor = gris,
                 )
             }
         },
