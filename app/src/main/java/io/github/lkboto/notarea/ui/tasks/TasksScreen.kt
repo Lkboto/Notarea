@@ -101,19 +101,26 @@ private fun FilaDeslizable(
         modifier = modifier,
         onDismiss = { onBorrar(tarea) },
         backgroundContent = {
-            val alInicio = estadoDeslizar.dismissDirection == SwipeToDismissBoxValue.StartToEnd
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.errorContainer)
-                    .padding(horizontal = 24.dp),
-                contentAlignment = if (alInicio) Alignment.CenterStart else Alignment.CenterEnd,
-            ) {
-                Icon(
-                    painterResource(R.drawable.ic_delete),
-                    contentDescription = stringResource(R.string.borrar),
-                    tint = MaterialTheme.colorScheme.onErrorContainer,
-                )
+            // Solo se pinta mientras se desliza (si no, el rojo asoma por las esquinas redondeadas).
+            val direccion = estadoDeslizar.dismissDirection
+            if (direccion != SwipeToDismissBoxValue.Settled) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(MaterialTheme.colorScheme.errorContainer)
+                        .padding(horizontal = 24.dp),
+                    contentAlignment = if (direccion == SwipeToDismissBoxValue.StartToEnd) {
+                        Alignment.CenterStart
+                    } else {
+                        Alignment.CenterEnd
+                    },
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_delete),
+                        contentDescription = stringResource(R.string.borrar),
+                        tint = MaterialTheme.colorScheme.onErrorContainer,
+                    )
+                }
             }
         },
     ) {

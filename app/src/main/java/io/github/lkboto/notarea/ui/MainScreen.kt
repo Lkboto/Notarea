@@ -45,12 +45,12 @@ fun MainScreen(tareasVm: TasksViewModel = viewModel(factory = TasksViewModel.Fac
     val editor by tareasVm.editor.collectAsStateWithLifecycle()
     val ultimaBorrada by tareasVm.ultimaBorrada.collectAsStateWithLifecycle()
 
-    // Tras borrar, aviso con «Deshacer».
+    // Tras borrar, aviso con «Deshacer» (Long = unos 10 s, para que dé tiempo).
     val textoBorrada = stringResource(R.string.tarea_borrada)
     val textoDeshacer = stringResource(R.string.deshacer)
     LaunchedEffect(ultimaBorrada) {
         if (ultimaBorrada == null) return@LaunchedEffect
-        val resultado = avisos.showSnackbar(textoBorrada, textoDeshacer, duration = SnackbarDuration.Short)
+        val resultado = avisos.showSnackbar(textoBorrada, textoDeshacer, duration = SnackbarDuration.Long)
         if (resultado == SnackbarResult.ActionPerformed) tareasVm.deshacerBorrado() else tareasVm.avisoBorradoCerrado()
     }
 

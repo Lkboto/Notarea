@@ -80,7 +80,13 @@ fun TaskEditorSheet(editor: EditorTarea, acciones: AccionesEditor) {
 
             OutlinedTextField(
                 value = titulo,
-                onValueChange = { titulo = it; acciones.onTitulo(it) },
+                onValueChange = { nuevo ->
+                    // Intro (teclado físico) al final = guardar; saltos de línea pegados = espacios.
+                    val pulsoIntro = nuevo.length == titulo.length + 1 && nuevo.endsWith('\n')
+                    titulo = nuevo.trimEnd('\n').replace('\n', ' ')
+                    acciones.onTitulo(titulo)
+                    if (pulsoIntro) acciones.onGuardar()
+                },
                 label = { Text(stringResource(R.string.tarea_titulo)) },
                 maxLines = 3,
                 keyboardOptions = KeyboardOptions(

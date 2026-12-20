@@ -52,4 +52,13 @@ class TasksUiTest {
         compose.onNodeWithText("Deshacer").performClick()
         compose.waitUntilAtLeastOneExists(hasText("Comprar pan"), espera)
     }
+
+    @Test
+    fun intro_enElTitulo_guardaLaTarea() {
+        compose.onNodeWithContentDescription("Nueva tarea").performClick()
+        compose.onNodeWithText("Título").performTextInput("Llamar")
+        compose.onNodeWithText("Llamar").performTextInput("\n")
+        compose.waitUntilDoesNotExist(hasText("Guardar"), espera) // la hoja se ha cerrado
+        compose.waitUntilAtLeastOneExists(hasText("Llamar"), espera)
+    }
 }
