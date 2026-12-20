@@ -8,12 +8,10 @@ Marcas: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · `[!]` bloqueado.
 
 ## ⚠️ A medias
 
-**F3.13 · Prueba y medición en el Moto g14 (a medias, 18-12-2026 13:01).**
-- Hecho: todo el código de la fase 3 con commit (último c65a5f8); `./gradlew test assembleRelease` en verde, 20 tests, sin avisos. APK release 1 557 834 bytes. Instalada en el móvil; primer arranque tras instalar: 1266 ms (sin compilar aún por el sistema, no vale como medida final).
-- Se paró porque el usuario estaba usando el móvil (otra app en primer plano): NO tocar el móvil por adb sin que él lo deje libre.
-- Puede que un toque (`input tap 2180 910`) y el texto «Comprar pan» por adb llegaran a otra app (com.niikiisapp): avisado al usuario.
-- `svc power stayon` ya restaurado a `false`.
-- Siguiente: cuando el usuario deje el móvil libre y desbloqueado → `adb shell svc power stayon usb`, abrir Notarea, probar crear/editar/completar/borrar+deshacer con capturas, medir arranque (5 veces) y PSS, anotar en docs/rendimiento.md, `stayon false`, commit y push.
+**F3.13 · Medición final en el Moto g14 (a medias, 20-12-2026).**
+- Hecho: prueba manual en el móvil (18-12): crear con fecha y hora, crear con ✓ del teclado, completar/descompletar, deslizar para borrar + Deshacer, editar título. Funciona.
+- Arreglado tras la prueba (commits b38421d y a8ea5be): cierre al abrir la hoja; Intro guarda; Deshacer 10 s; sin rojo en esquinas. 22 tests en verde, sin avisos.
+- Falta: el móvil está DESCONECTADO. Cuando el usuario lo conecte y lo deje libre: comprobar que Notarea está delante antes de cada toque (`source /tmp/.../adbs.sh` ya no existe tras reiniciar: recrear el patrón «delante() antes de input»), `adb shell svc power stayon usb`, instalar `app/build/outputs/apk/release/app-release.apk`, comprobar visualmente los 3 arreglos, medir arranque en frío ×5 (esperar a que el sistema compile la app: `adb shell cmd package bg-dexopt-job` o medir tras varios arranques) y PSS, anotar en docs/rendimiento.md, `stayon false`, commit, push y pedir el PR.
 
 ## Dónde estamos (18-12-2026)
 
@@ -64,6 +62,7 @@ Marcas: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · `[!]` bloqueado.
 - [x] **F3.11** Tests: `TaskRepository` (Robolectric + Room) y `TasksViewModel` (coroutines-test, reloj e IDs falsos) — 18-12-2026, e45b1d9
 - [x] **F3.12** `./gradlew test assembleRelease` en verde y sin avisos — 18-12-2026
 - [~] **F3.13** Instalar en el Moto g14 y medir → `docs/rendimiento.md`. Si el arranque pasa de 1000 ms, **preguntar** antes de añadir `profileinstaller`
+- [x] **F3.13b** Pasos nuevos tras probar en el móvil: arreglar cierre de la hoja, Intro guarda, Deshacer 10 s, rojo en esquinas — 18/20-12-2026, b38421d, a8ea5be
 - [ ] **F3.14** Subir la rama y pedir al usuario que abra y fusione el PR · Usuario
 - [ ] **F3.15** Visto bueno de la fase 3 · Usuario
 
@@ -130,6 +129,8 @@ Marcas: `[ ]` pendiente · `[~]` en curso · `[x]` hecho · `[!]` bloqueado.
 - Room 2.8 ya incluye Flow y suspend: no hace falta `room-ktx` — 18-12-2026.
 - Robolectric simula la API 34 (`app/src/test/resources/robolectric.properties`), la del Moto g14 — 18-12-2026.
 - Material 3 1.5: `rememberBottomSheetState(Hidden, …)` y `ListItem(onClick) { título }` en vez de las APIs obsoletas — 18-12-2026.
+- Test de interfaz con Robolectric abriendo la MainActivity real (`ui-test-junit4`, solo tests); no hace falta `ui-test-manifest` — 18-12-2026.
+- Snackbar de Deshacer `Long` (≈10 s): 4 s se quedaba corto — 18-12-2026.
 - Iconos de la interfaz como vectores propios en `res/drawable` (Material 3 ya no trae iconos y `material-icons` pesa mucho) — 18-12-2026.
 - No copiar código de github.com/Lkboto/Taskee.
 
